@@ -1,0 +1,34 @@
+msc {
+    arcgradient=8;
+    client, manager, loader, backend;
+
+    client=>manager [label="launch SEV keep"];
+    manager box manager [label="open unix domain socket"];
+    manager=>loader [label="enarx-keepldr exec -s path/to/peer/socket"];
+    loader=>backend [label="backend::build([..], peer's socket)"];
+    backend box backend [label="connect to peer's socket"];
+    backend box backend [label="build initial state"];
+
+    --- [label="BEGIN PRE-LAUNCH ATTESTATION"];
+
+    backend=>manager [label="send certificate chain"];
+    manager=>client [label="relay certificate chain"];
+    client box client [label="craft policy"];
+    client box client [label="create a secure session using cert chain"];
+    client=>manager [label="send launch::Start"];
+    manager=>backend [label="relay launch::Start"];
+    backend box backend [label="initiate SEV launch"];
+    backend=>manager [label="send (build, measurement)"];
+    manager=>client [label="relay (build, measurement)"];
+    client box client [label="verify measurement"];
+    client=>manager [label="send secret packet"];
+    manager=>backend [label="relay secret packet"];
+
+    --- [label="ATTESTATION COMPLETE"];
+
+    backend box backend [label="finish SEV launch"];
+    backend box backend [label="finish keep construction"];
+    backend=>loader [label="return initialized keep"];
+
+    --- [label="LOADER BEGINS EXECUTING CPU0"];
+}

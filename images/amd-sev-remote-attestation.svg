@@ -1,0 +1,312 @@
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1"
+ width="600px" height="872px"
+ viewBox="0 0 600 872"
+ xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"
+ stroke-width="1" text-rendering="geometricPrecision">
+<polygon fill="white" points="59,7 89,7 89,16 59,16"/>
+<text x="75" y="16" textLength="28" font-family="Helvetica" font-size="12" fill="black" text-anchor="middle">
+
+client
+</text>
+<polygon fill="white" points="200,7 248,7 248,16 200,16"/>
+<text x="225" y="16" textLength="47" font-family="Helvetica" font-size="12" fill="black" text-anchor="middle">
+
+manager
+</text>
+<polygon fill="white" points="357,7 391,7 391,16 357,16"/>
+<text x="375" y="16" textLength="33" font-family="Helvetica" font-size="12" fill="black" text-anchor="middle">
+
+loader
+</text>
+<polygon fill="white" points="501,7 547,7 547,16 501,16"/>
+<text x="525" y="16" textLength="45" font-family="Helvetica" font-size="12" fill="black" text-anchor="middle">
+
+backend
+</text>
+<line x1="75" y1="22" x2="75" y2="58" stroke="black"/>
+<line x1="225" y1="22" x2="225" y2="58" stroke="black"/>
+<line x1="375" y1="22" x2="375" y2="58" stroke="black"/>
+<line x1="525" y1="22" x2="525" y2="58" stroke="black"/>
+<line x1="75" y1="33" x2="225" y2="41" stroke="black"/>
+<polygon fill="black" points="225,41 215,47 215,35"/>
+<polygon fill="white" points="102,27 196,27 196,36 102,36"/>
+<text x="103" y="36" textLength="92" font-family="Helvetica" font-size="12" fill="black">
+launch SEV keep
+</text>
+<line x1="75" y1="58" x2="75" y2="94" stroke="black"/>
+<line x1="225" y1="58" x2="225" y2="94" stroke="black"/>
+<line x1="375" y1="58" x2="375" y2="94" stroke="black"/>
+<line x1="525" y1="58" x2="525" y2="94" stroke="black"/>
+<polygon fill="white" points="158,58 292,58 292,80 158,80"/>
+<line x1="158" y1="58" x2="292" y2="58" stroke="black"/>
+<line x1="158" y1="80" x2="292" y2="80" stroke="black"/>
+<line x1="158" y1="58" x2="158" y2="80" stroke="black"/>
+<line x1="292" y1="58" x2="292" y2="80" stroke="black"/>
+<polygon fill="white" points="176,59 273,59 273,68 176,68"/>
+<text x="177" y="68" textLength="95" font-family="Helvetica" font-size="12" fill="black">
+open unix domain
+</text>
+<polygon fill="white" points="206,70 243,70 243,79 206,79"/>
+<text x="207" y="79" textLength="35" font-family="Helvetica" font-size="12" fill="black">
+socket
+</text>
+<line x1="75" y1="94" x2="75" y2="130" stroke="black"/>
+<line x1="225" y1="94" x2="225" y2="130" stroke="black"/>
+<line x1="375" y1="94" x2="375" y2="130" stroke="black"/>
+<line x1="525" y1="94" x2="525" y2="130" stroke="black"/>
+<line x1="225" y1="105" x2="375" y2="113" stroke="black"/>
+<polygon fill="black" points="375,113 365,119 365,107"/>
+<polygon fill="white" points="188,99 411,99 411,108 188,108"/>
+<text x="189" y="108" textLength="221" font-family="Helvetica" font-size="12" fill="black">
+enarx-keepldr exec -s path/to/peer/socket
+</text>
+<line x1="75" y1="130" x2="75" y2="166" stroke="black"/>
+<line x1="225" y1="130" x2="225" y2="166" stroke="black"/>
+<line x1="375" y1="130" x2="375" y2="166" stroke="black"/>
+<line x1="525" y1="130" x2="525" y2="166" stroke="black"/>
+<line x1="375" y1="141" x2="525" y2="149" stroke="black"/>
+<polygon fill="black" points="525,149 515,155 515,143"/>
+<polygon fill="white" points="360,135 538,135 538,144 360,144"/>
+<text x="361" y="144" textLength="176" font-family="Helvetica" font-size="12" fill="black">
+backend::build([..], peer's socket)
+</text>
+<line x1="75" y1="166" x2="75" y2="202" stroke="black"/>
+<line x1="225" y1="166" x2="225" y2="202" stroke="black"/>
+<line x1="375" y1="166" x2="375" y2="202" stroke="black"/>
+<line x1="525" y1="166" x2="525" y2="202" stroke="black"/>
+<polygon fill="white" points="458,166 592,166 592,188 458,188"/>
+<line x1="458" y1="166" x2="592" y2="166" stroke="black"/>
+<line x1="458" y1="188" x2="592" y2="188" stroke="black"/>
+<line x1="458" y1="166" x2="458" y2="188" stroke="black"/>
+<line x1="592" y1="166" x2="592" y2="188" stroke="black"/>
+<polygon fill="white" points="478,167 571,167 571,176 478,176"/>
+<text x="479" y="176" textLength="91" font-family="Helvetica" font-size="12" fill="black">
+connect to peer's
+</text>
+<polygon fill="white" points="506,178 543,178 543,187 506,187"/>
+<text x="507" y="187" textLength="35" font-family="Helvetica" font-size="12" fill="black">
+socket
+</text>
+<line x1="75" y1="202" x2="75" y2="238" stroke="black"/>
+<line x1="225" y1="202" x2="225" y2="238" stroke="black"/>
+<line x1="375" y1="202" x2="375" y2="238" stroke="black"/>
+<line x1="525" y1="202" x2="525" y2="238" stroke="black"/>
+<polygon fill="white" points="458,202 592,202 592,224 458,224"/>
+<line x1="458" y1="202" x2="592" y2="202" stroke="black"/>
+<line x1="458" y1="224" x2="592" y2="224" stroke="black"/>
+<line x1="458" y1="202" x2="458" y2="224" stroke="black"/>
+<line x1="592" y1="202" x2="592" y2="224" stroke="black"/>
+<polygon fill="white" points="481,209 568,209 568,218 481,218"/>
+<text x="482" y="218" textLength="85" font-family="Helvetica" font-size="12" fill="black">
+build initial state
+</text>
+<line x1="75" y1="238" x2="75" y2="263" stroke="black"/>
+<line x1="225" y1="238" x2="225" y2="263" stroke="black"/>
+<line x1="375" y1="238" x2="375" y2="263" stroke="black"/>
+<line x1="525" y1="238" x2="525" y2="263" stroke="black"/>
+<line x1="37" y1="243" x2="563" y2="243" stroke="black" stroke-dasharray="2,2"/>
+<polygon fill="white" points="196,243 403,243 403,252 196,252"/>
+<text x="197" y="252" textLength="205" font-family="Helvetica" font-size="12" fill="black">
+BEGIN PRE-LAUNCH ATTESTATION
+</text>
+<line x1="75" y1="263" x2="75" y2="299" stroke="black"/>
+<line x1="225" y1="263" x2="225" y2="299" stroke="black"/>
+<line x1="375" y1="263" x2="375" y2="299" stroke="black"/>
+<line x1="525" y1="263" x2="525" y2="299" stroke="black"/>
+<line x1="525" y1="274" x2="225" y2="282" stroke="black"/>
+<polygon fill="black" points="225,282 235,288 235,276"/>
+<polygon fill="white" points="317,268 432,268 432,277 317,277"/>
+<text x="318" y="277" textLength="113" font-family="Helvetica" font-size="12" fill="black">
+send certificate chain
+</text>
+<line x1="75" y1="299" x2="75" y2="335" stroke="black"/>
+<line x1="225" y1="299" x2="225" y2="335" stroke="black"/>
+<line x1="375" y1="299" x2="375" y2="335" stroke="black"/>
+<line x1="525" y1="299" x2="525" y2="335" stroke="black"/>
+<line x1="225" y1="310" x2="75" y2="318" stroke="black"/>
+<polygon fill="black" points="75,318 85,324 85,312"/>
+<polygon fill="white" points="92,304 207,304 207,313 92,313"/>
+<text x="93" y="313" textLength="113" font-family="Helvetica" font-size="12" fill="black">
+relay certificate chain
+</text>
+<line x1="75" y1="335" x2="75" y2="371" stroke="black"/>
+<line x1="225" y1="335" x2="225" y2="371" stroke="black"/>
+<line x1="375" y1="335" x2="375" y2="371" stroke="black"/>
+<line x1="525" y1="335" x2="525" y2="371" stroke="black"/>
+<polygon fill="white" points="8,335 142,335 142,357 8,357"/>
+<line x1="8" y1="335" x2="142" y2="335" stroke="black"/>
+<line x1="8" y1="357" x2="142" y2="357" stroke="black"/>
+<line x1="8" y1="335" x2="8" y2="357" stroke="black"/>
+<line x1="142" y1="335" x2="142" y2="357" stroke="black"/>
+<polygon fill="white" points="45,342 104,342 104,351 45,351"/>
+<text x="46" y="351" textLength="57" font-family="Helvetica" font-size="12" fill="black">
+craft policy
+</text>
+<line x1="75" y1="371" x2="75" y2="418" stroke="black"/>
+<line x1="225" y1="371" x2="225" y2="418" stroke="black"/>
+<line x1="375" y1="371" x2="375" y2="418" stroke="black"/>
+<line x1="525" y1="371" x2="525" y2="418" stroke="black"/>
+<polygon fill="white" points="8,371 142,371 142,404 8,404"/>
+<line x1="8" y1="371" x2="142" y2="371" stroke="black"/>
+<line x1="8" y1="404" x2="142" y2="404" stroke="black"/>
+<line x1="8" y1="371" x2="8" y2="404" stroke="black"/>
+<line x1="142" y1="371" x2="142" y2="404" stroke="black"/>
+<polygon fill="white" points="32,372 117,372 117,381 32,381"/>
+<text x="33" y="381" textLength="83" font-family="Helvetica" font-size="12" fill="black">
+create a secure
+</text>
+<polygon fill="white" points="25,383 123,383 123,392 25,392"/>
+<text x="26" y="392" textLength="96" font-family="Helvetica" font-size="12" fill="black">
+session using cert
+</text>
+<polygon fill="white" points="59,394 90,394 90,403 59,403"/>
+<text x="60" y="403" textLength="29" font-family="Helvetica" font-size="12" fill="black">
+chain
+</text>
+<line x1="75" y1="418" x2="75" y2="454" stroke="black"/>
+<line x1="225" y1="418" x2="225" y2="454" stroke="black"/>
+<line x1="375" y1="418" x2="375" y2="454" stroke="black"/>
+<line x1="525" y1="418" x2="525" y2="454" stroke="black"/>
+<line x1="75" y1="429" x2="225" y2="437" stroke="black"/>
+<polygon fill="black" points="225,437 215,443 215,431"/>
+<polygon fill="white" points="100,423 199,423 199,432 100,432"/>
+<text x="101" y="432" textLength="97" font-family="Helvetica" font-size="12" fill="black">
+send launch::Start
+</text>
+<line x1="75" y1="454" x2="75" y2="490" stroke="black"/>
+<line x1="225" y1="454" x2="225" y2="490" stroke="black"/>
+<line x1="375" y1="454" x2="375" y2="490" stroke="black"/>
+<line x1="525" y1="454" x2="525" y2="490" stroke="black"/>
+<line x1="225" y1="465" x2="525" y2="473" stroke="black"/>
+<polygon fill="black" points="525,473 515,479 515,467"/>
+<polygon fill="white" points="325,459 424,459 424,468 325,468"/>
+<text x="326" y="468" textLength="97" font-family="Helvetica" font-size="12" fill="black">
+relay launch::Start
+</text>
+<line x1="75" y1="490" x2="75" y2="526" stroke="black"/>
+<line x1="225" y1="490" x2="225" y2="526" stroke="black"/>
+<line x1="375" y1="490" x2="375" y2="526" stroke="black"/>
+<line x1="525" y1="490" x2="525" y2="526" stroke="black"/>
+<polygon fill="white" points="458,490 592,490 592,512 458,512"/>
+<line x1="458" y1="490" x2="592" y2="490" stroke="black"/>
+<line x1="458" y1="512" x2="592" y2="512" stroke="black"/>
+<line x1="458" y1="490" x2="458" y2="512" stroke="black"/>
+<line x1="592" y1="490" x2="592" y2="512" stroke="black"/>
+<polygon fill="white" points="473,497 576,497 576,506 473,506"/>
+<text x="474" y="506" textLength="101" font-family="Helvetica" font-size="12" fill="black">
+initiate SEV launch
+</text>
+<line x1="75" y1="526" x2="75" y2="562" stroke="black"/>
+<line x1="225" y1="526" x2="225" y2="562" stroke="black"/>
+<line x1="375" y1="526" x2="375" y2="562" stroke="black"/>
+<line x1="525" y1="526" x2="525" y2="562" stroke="black"/>
+<line x1="525" y1="537" x2="225" y2="545" stroke="black"/>
+<polygon fill="black" points="225,545 235,551 235,539"/>
+<polygon fill="white" points="302,531 447,531 447,540 302,540"/>
+<text x="303" y="540" textLength="143" font-family="Helvetica" font-size="12" fill="black">
+send (build, measurement)
+</text>
+<line x1="75" y1="562" x2="75" y2="598" stroke="black"/>
+<line x1="225" y1="562" x2="225" y2="598" stroke="black"/>
+<line x1="375" y1="562" x2="375" y2="598" stroke="black"/>
+<line x1="525" y1="562" x2="525" y2="598" stroke="black"/>
+<line x1="225" y1="573" x2="75" y2="581" stroke="black"/>
+<polygon fill="black" points="75,581 85,587 85,575"/>
+<polygon fill="white" points="77,567 222,567 222,576 77,576"/>
+<text x="78" y="576" textLength="143" font-family="Helvetica" font-size="12" fill="black">
+relay (build, measurement)
+</text>
+<line x1="75" y1="598" x2="75" y2="634" stroke="black"/>
+<line x1="225" y1="598" x2="225" y2="634" stroke="black"/>
+<line x1="375" y1="598" x2="375" y2="634" stroke="black"/>
+<line x1="525" y1="598" x2="525" y2="634" stroke="black"/>
+<polygon fill="white" points="8,598 142,598 142,620 8,620"/>
+<line x1="8" y1="598" x2="142" y2="598" stroke="black"/>
+<line x1="8" y1="620" x2="142" y2="620" stroke="black"/>
+<line x1="8" y1="598" x2="8" y2="620" stroke="black"/>
+<line x1="142" y1="598" x2="142" y2="620" stroke="black"/>
+<polygon fill="white" points="21,605 128,605 128,614 21,614"/>
+<text x="22" y="614" textLength="105" font-family="Helvetica" font-size="12" fill="black">
+verify measurement
+</text>
+<line x1="75" y1="634" x2="75" y2="670" stroke="black"/>
+<line x1="225" y1="634" x2="225" y2="670" stroke="black"/>
+<line x1="375" y1="634" x2="375" y2="670" stroke="black"/>
+<line x1="525" y1="634" x2="525" y2="670" stroke="black"/>
+<line x1="75" y1="645" x2="225" y2="653" stroke="black"/>
+<polygon fill="black" points="225,653 215,659 215,647"/>
+<polygon fill="white" points="98,639 201,639 201,648 98,648"/>
+<text x="99" y="648" textLength="101" font-family="Helvetica" font-size="12" fill="black">
+send secret packet
+</text>
+<line x1="75" y1="670" x2="75" y2="706" stroke="black"/>
+<line x1="225" y1="670" x2="225" y2="706" stroke="black"/>
+<line x1="375" y1="670" x2="375" y2="706" stroke="black"/>
+<line x1="525" y1="670" x2="525" y2="706" stroke="black"/>
+<line x1="225" y1="681" x2="525" y2="689" stroke="black"/>
+<polygon fill="black" points="525,689 515,695 515,683"/>
+<polygon fill="white" points="323,675 426,675 426,684 323,684"/>
+<text x="324" y="684" textLength="101" font-family="Helvetica" font-size="12" fill="black">
+relay secret packet
+</text>
+<line x1="75" y1="706" x2="75" y2="731" stroke="black"/>
+<line x1="225" y1="706" x2="225" y2="731" stroke="black"/>
+<line x1="375" y1="706" x2="375" y2="731" stroke="black"/>
+<line x1="525" y1="706" x2="525" y2="731" stroke="black"/>
+<line x1="37" y1="711" x2="563" y2="711" stroke="black" stroke-dasharray="2,2"/>
+<polygon fill="white" points="222,711 376,711 376,720 222,720"/>
+<text x="223" y="720" textLength="152" font-family="Helvetica" font-size="12" fill="black">
+ATTESTATION COMPLETE
+</text>
+<line x1="75" y1="731" x2="75" y2="767" stroke="black"/>
+<line x1="225" y1="731" x2="225" y2="767" stroke="black"/>
+<line x1="375" y1="731" x2="375" y2="767" stroke="black"/>
+<line x1="525" y1="731" x2="525" y2="767" stroke="black"/>
+<polygon fill="white" points="458,731 592,731 592,753 458,753"/>
+<line x1="458" y1="731" x2="592" y2="731" stroke="black"/>
+<line x1="458" y1="753" x2="592" y2="753" stroke="black"/>
+<line x1="458" y1="731" x2="458" y2="753" stroke="black"/>
+<line x1="592" y1="731" x2="592" y2="753" stroke="black"/>
+<polygon fill="white" points="476,738 572,738 572,747 476,747"/>
+<text x="477" y="747" textLength="94" font-family="Helvetica" font-size="12" fill="black">
+finish SEV launch
+</text>
+<line x1="75" y1="767" x2="75" y2="803" stroke="black"/>
+<line x1="225" y1="767" x2="225" y2="803" stroke="black"/>
+<line x1="375" y1="767" x2="375" y2="803" stroke="black"/>
+<line x1="525" y1="767" x2="525" y2="803" stroke="black"/>
+<polygon fill="white" points="458,767 592,767 592,789 458,789"/>
+<line x1="458" y1="767" x2="592" y2="767" stroke="black"/>
+<line x1="458" y1="789" x2="592" y2="789" stroke="black"/>
+<line x1="458" y1="767" x2="458" y2="789" stroke="black"/>
+<line x1="592" y1="767" x2="592" y2="789" stroke="black"/>
+<polygon fill="white" points="461,774 588,774 588,783 461,783"/>
+<text x="462" y="783" textLength="125" font-family="Helvetica" font-size="12" fill="black">
+finish keep construction
+</text>
+<line x1="75" y1="803" x2="75" y2="839" stroke="black"/>
+<line x1="225" y1="803" x2="225" y2="839" stroke="black"/>
+<line x1="375" y1="803" x2="375" y2="839" stroke="black"/>
+<line x1="525" y1="803" x2="525" y2="839" stroke="black"/>
+<line x1="525" y1="814" x2="375" y2="822" stroke="black"/>
+<polygon fill="black" points="375,822 385,828 385,816"/>
+<polygon fill="white" points="392,808 507,808 507,817 392,817"/>
+<text x="393" y="817" textLength="113" font-family="Helvetica" font-size="12" fill="black">
+return initialized keep
+</text>
+<line x1="75" y1="839" x2="75" y2="864" stroke="black"/>
+<line x1="225" y1="839" x2="225" y2="864" stroke="black"/>
+<line x1="375" y1="839" x2="375" y2="864" stroke="black"/>
+<line x1="525" y1="839" x2="525" y2="864" stroke="black"/>
+<line x1="37" y1="844" x2="563" y2="844" stroke="black" stroke-dasharray="2,2"/>
+<polygon fill="white" points="195,844 404,844 404,853 195,853"/>
+<text x="196" y="853" textLength="207" font-family="Helvetica" font-size="12" fill="black">
+LOADER BEGINS EXECUTING CPU0
+</text>
+<line x1="75" y1="850" x2="75" y2="872" stroke="black"/>
+<line x1="225" y1="850" x2="225" y2="872" stroke="black"/>
+<line x1="375" y1="850" x2="375" y2="872" stroke="black"/>
+<line x1="525" y1="850" x2="525" y2="872" stroke="black"/>
+</svg>
