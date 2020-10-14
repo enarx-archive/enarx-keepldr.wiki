@@ -50,7 +50,7 @@ The MIME-types for messages in this protocol will adhere to the MIME-type
 convention, and will be arranged like so:
 
 ```
-application/vnd.enarx-sev+cbor; msg=$MESSAGE
+application/vnd.enarx-sev; msg=$MESSAGE
 ```
 
 where `$MESSAGE` is the message type described in the corresponding message
