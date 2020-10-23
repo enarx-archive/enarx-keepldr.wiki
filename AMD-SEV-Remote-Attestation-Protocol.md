@@ -59,11 +59,11 @@ formats below.
 General structure of a packet for a message:
 
 ```
-    string    1 byte    8 bytes   `length` bytes
- ----------- --------- --------- ------------------
-| MIME-type |    0    |  length  | message payload |
- ----------- --------- --------- ------------------
- {            HEADER           }
+       1 byte         `MIME-type length` bytes        4 bytes       `payload length` bytes  
+ ------------------ --------------------------- ------------------ ------------------------
+| MIME-type length |          MIME-type        |  payload length  |     message payload    |
+ ------------------ --------------------------- ------------------ ------------------------
+ {                   HEADER                   }
 ```
 
 ### Certificate Chain
@@ -131,6 +131,10 @@ General structure of a packet for a message:
 ![message sequence diagram](./images/amd-sev-remote-attestation.svg)
 
 ## Changelog
+
+v3:
+* Update header to _not_ depend on a nul-terminated c-string-alike
+* Reduce payload length field in header to 4 bytes
 
 v2:
 
