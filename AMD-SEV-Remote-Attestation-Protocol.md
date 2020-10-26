@@ -41,90 +41,250 @@ Sequence Diagram later on.
 ## Message Formats
 
 The data structures defined in the SEV specification form the substrate for this
-protocol. As a result, message payloads are binary structures. However, each
-message will contain a header that identifies the message type and the payload
-length. This will allow entities on both ends of this protocol to unambiguously
-deserialize the payload contents into the correct structure.
+protocol. As a result, message payloads are binary structures. The messages for
+this protocol are [CBOR-encoded](http://cbor.io/). They will be represented here
+in [Concise Data Definition Language (CDDL)](https://tools.ietf.org/html/rfc8610).
 
 The MIME-types for messages in this protocol will adhere to the MIME-type
 convention, and will be arranged like so:
 
 ```
-application/vnd.enarx.att.sev; msg=$MESSAGE
+application/vnd.enarx.att.sev+cbor; msg=$MESSAGE
 ```
 
 where `$MESSAGE` is the message type described in the corresponding message
 formats below.
 
-General structure of a packet for a message:
+The CBOR representation for a message is:
 
 ```
-       1 byte         `MIME-type length` bytes        4 bytes       `payload length` bytes  
- ------------------ --------------------------- ------------------ ------------------------
-| MIME-type length |          MIME-type        |  payload length  |     message payload    |
- ------------------ --------------------------- ------------------ ------------------------
- {                   HEADER                   }
+message = {
+      "mimetype": "application/vnd.enarx.att.sev+cbor; msg=" + message_type   ; is this valid CDDL?
+      "payload":  certificate-chain-naples
+               // certificate-chain-rome
+               // launch-start
+               // measurement
+               // secret
+}
 ```
+
+where
+
+```
+message_type = "certificate-chain-naples"
+             / "certificate-chain-rome"
+             / "launch-start"
+             / "measurement"
+             / "secret",
+```
+
+A message's `mimetype` MUST correspond to its CBOR representation.
 
 ### Certificate Chain
 
-**MIME type**: certificate-chain
+The certificate chain varies depending on the processor hardware
+generation.
 
-| bytes    | content         |
-| -------- | --------------- |
-| 2        | ask size        |
-| ask size | ask certificate |
-| 2        | ark size        |
-| ark size | ark certificate |
-| 2        | pdh size        |
-| pdh size | pdh certificate |
-| 2        | pek size        |
-| pek size | pek certificate |
-| 2        | oca size        |
-| oca size | oca certificate |
-| 2        | cek size        |
-| cek size | cek certificate |
+#### Naples Certificate Chain
+
+**MIME type**: certificate-chain-naples
+
+```
+certificate-chain-naples = (
+      "ark": certificate-ca-small,
+      "ask": certificate-ca-small,
+      "pdh": certificate-sev,
+      "pek": certificate-sev,
+      "oca": certificate-sev,
+      "cek": certificate-sev,
+)
+```
+
+#### Rome Certificate Chain
+
+**MIME type**: certificate-chain-rome
+
+```
+certificate-chain-rome = (
+      "ark": certificate-ca-large,
+      "ask": certificate-ca-large,
+      "pdh": certificate-sev,
+      "pek": certificate-sev,
+      "oca": certificate-sev,
+      "cek": certificate-sev,
+)
+```
 
 ### Launch Start
 
 **MIME type**: launch-start
 
-| bytes    | content         |
-| -------- | --------------- |
-| 2        | policy flags    |
-| 1        | version major   |
-| 1        | version minor   |
-| 2        | pdh size        |
-| pdh size | pdh certificate |
-| 16       | nonce           |
-| 32       | wrap_tk         |
-| 16       | wrap_iv         |
-| 32       | wrap_mac        |
-| 32       | policy_mac      |
+```
+launch-start = (
+      "policy": policy,
+      "pdh": certificate-sev,
+      "nonce": bytes .size 16,
+      "wrap_tk": bytes .size 32,
+      "wrap_iv": bytes .size 16,
+      "wrap_mac": bytes .size 32,
+      "policy_mac": bytes .size 32,
+)
+```
+
 
 ### Measurement
 
 **MIME type**: measurement
 
-| bytes | content       |
-| ----- | ------------- |
-| 1     | version major |
-| 1     | version minor |
-| 1     | build         |
-| 32    | measurement   |
-| 16    | nonce         |
+```
+measurement = (
+      "build": build,
+      "measurement": bytes .size 32,
+      "nonce": bytes .size 16,
+)
+```
 
 ### Secret
 
 **MIME type**: secret
 
-| bytes | content                           |
-| ----------------- | --------------------- |
-| 4                 | header flags          |
-| 16                | initialization vector |
-| 32                | mac                   |
-| 8                 | ciphertext length     |
-| ciphertext length | ciphertext            |
+```
+secret = (
+      "header": {
+            "iv": bytes .size 16,
+            "mac": bytes .size 32,
+      },
+      "ciphertext": bytes,
+)
+```
+
+### Finish
+
+**MIME type**: finish
+
+```
+/* TODO */
+```
+
+#### Interior Data Structure CBOR
+
+**version**
+
+```
+version = (
+      "major": uint .size 1,
+      "minor": uint .size 1,
+)
+```
+
+**build**
+
+```
+build = (
+      "version": version,
+      "build": uint .size 1,
+)
+```
+
+**policy**
+
+```
+policy = (
+      "flags": uint .size 2,
+      "minfw": version,
+)
+```
+
+**key-rsa**
+
+```
+key-rsa = (
+      "modulus_size": uint .size 4,
+      "pubexp": bytes .size 512,
+      "modulus": bytes .size 512,
+)
+
+```
+
+**key-ecc**
+
+```
+key-ecc = (
+      "g": uint .size 4,
+      "x": bytes .size 72,
+      "y": bytes .size 72,
+)
+```
+
+**certificate-sev-data-key**
+
+```
+certificate-sev-data-key = (
+      "usage": uint .size 4,
+      "algo": uint .size 4,
+      "key": key-rsa // key-ecc,
+)
+```
+
+**certificate-sev-data**
+
+```
+certificate-sev-data = (
+      "firmware": version,
+      "key": certificate-sev-data-key,
+)
+```
+
+**certificate-sev**
+
+```
+certificate-sev = (
+      "ver": uint .size 4,
+      "data": certificate-sev-data,
+)
+```
+
+**ca-preamble-data**
+
+```
+ca-preamble-data = (
+      "kid": uint .size 16,         ; does this need to be bigint?
+      "sid": uint .size 16,
+      "usage": uint .size 4,
+      "reserved": uint .size 16,
+      "psize": uint .size 4,
+      "msize": uint .size 4,
+)
+```
+
+**ca-preamble**
+
+```
+ca-preamble = (
+      "ver": uint .size 4,
+      "data': ca-preamble-data,
+)
+```
+
+**certificate-ca-large**
+
+```
+certificate-ca = (
+      "preamble": ca-preamble,
+      "pubexp": bytes .size 512,
+      "modulus": bytes .size 512,
+)
+```
+
+**certificate-ca-small**
+
+```
+certificate-ca = (
+      "preamble": ca-preamble,
+      "pubexp": bytes .size 256,
+      "modulus": bytes .size 256,
+)
+```
 
 ## Message Sequence Diagram
 
@@ -133,8 +293,9 @@ General structure of a packet for a message:
 ## Changelog
 
 v3:
-* Update header to _not_ depend on a nul-terminated c-string-alike
-* Reduce payload length field in header to 4 bytes
+* Update all types to be cbor-encoded with CDDL descriptions
+* Separate types for Rome and Naples certificate chains
+* Add a configuration complete message
 
 v2:
 

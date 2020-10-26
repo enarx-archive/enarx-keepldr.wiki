@@ -1,8 +1,8 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1"
- width="600px" height="872px"
- viewBox="0 0 600 872"
+ width="600px" height="944px"
+ viewBox="0 0 600 944"
  xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"
  stroke-width="1" text-rendering="geometricPrecision">
 <polygon fill="white" points="59,7 89,7 89,16 59,16"/>
@@ -277,36 +277,56 @@ finish SEV launch
 <line x1="225" y1="767" x2="225" y2="803" stroke="black"/>
 <line x1="375" y1="767" x2="375" y2="803" stroke="black"/>
 <line x1="525" y1="767" x2="525" y2="803" stroke="black"/>
-<polygon fill="white" points="458,767 592,767 592,789 458,789"/>
-<line x1="458" y1="767" x2="592" y2="767" stroke="black"/>
-<line x1="458" y1="789" x2="592" y2="789" stroke="black"/>
-<line x1="458" y1="767" x2="458" y2="789" stroke="black"/>
-<line x1="592" y1="767" x2="592" y2="789" stroke="black"/>
-<polygon fill="white" points="461,774 588,774 588,783 461,783"/>
-<text x="462" y="783" textLength="125" font-family="Helvetica" font-size="12" fill="black">
-finish keep construction
+<line x1="525" y1="778" x2="225" y2="786" stroke="black"/>
+<polygon fill="black" points="225,786 235,792 235,780"/>
+<polygon fill="white" points="345,772 404,772 404,781 345,781"/>
+<text x="346" y="781" textLength="57" font-family="Helvetica" font-size="12" fill="black">
+send finish
 </text>
 <line x1="75" y1="803" x2="75" y2="839" stroke="black"/>
 <line x1="225" y1="803" x2="225" y2="839" stroke="black"/>
 <line x1="375" y1="803" x2="375" y2="839" stroke="black"/>
 <line x1="525" y1="803" x2="525" y2="839" stroke="black"/>
-<line x1="525" y1="814" x2="375" y2="822" stroke="black"/>
-<polygon fill="black" points="375,822 385,828 385,816"/>
-<polygon fill="white" points="392,808 507,808 507,817 392,817"/>
-<text x="393" y="817" textLength="113" font-family="Helvetica" font-size="12" fill="black">
+<line x1="225" y1="814" x2="75" y2="822" stroke="black"/>
+<polygon fill="black" points="75,822 85,828 85,816"/>
+<polygon fill="white" points="120,808 179,808 179,817 120,817"/>
+<text x="121" y="817" textLength="57" font-family="Helvetica" font-size="12" fill="black">
+relay finish
+</text>
+<line x1="75" y1="839" x2="75" y2="875" stroke="black"/>
+<line x1="225" y1="839" x2="225" y2="875" stroke="black"/>
+<line x1="375" y1="839" x2="375" y2="875" stroke="black"/>
+<line x1="525" y1="839" x2="525" y2="875" stroke="black"/>
+<polygon fill="white" points="458,839 592,839 592,861 458,861"/>
+<line x1="458" y1="839" x2="592" y2="839" stroke="black"/>
+<line x1="458" y1="861" x2="592" y2="861" stroke="black"/>
+<line x1="458" y1="839" x2="458" y2="861" stroke="black"/>
+<line x1="592" y1="839" x2="592" y2="861" stroke="black"/>
+<polygon fill="white" points="461,846 588,846 588,855 461,855"/>
+<text x="462" y="855" textLength="125" font-family="Helvetica" font-size="12" fill="black">
+finish keep construction
+</text>
+<line x1="75" y1="875" x2="75" y2="911" stroke="black"/>
+<line x1="225" y1="875" x2="225" y2="911" stroke="black"/>
+<line x1="375" y1="875" x2="375" y2="911" stroke="black"/>
+<line x1="525" y1="875" x2="525" y2="911" stroke="black"/>
+<line x1="525" y1="886" x2="375" y2="894" stroke="black"/>
+<polygon fill="black" points="375,894 385,900 385,888"/>
+<polygon fill="white" points="392,880 507,880 507,889 392,889"/>
+<text x="393" y="889" textLength="113" font-family="Helvetica" font-size="12" fill="black">
 return initialized keep
 </text>
-<line x1="75" y1="839" x2="75" y2="864" stroke="black"/>
-<line x1="225" y1="839" x2="225" y2="864" stroke="black"/>
-<line x1="375" y1="839" x2="375" y2="864" stroke="black"/>
-<line x1="525" y1="839" x2="525" y2="864" stroke="black"/>
-<line x1="37" y1="844" x2="563" y2="844" stroke="black" stroke-dasharray="2,2"/>
-<polygon fill="white" points="195,844 404,844 404,853 195,853"/>
-<text x="196" y="853" textLength="207" font-family="Helvetica" font-size="12" fill="black">
+<line x1="75" y1="911" x2="75" y2="936" stroke="black"/>
+<line x1="225" y1="911" x2="225" y2="936" stroke="black"/>
+<line x1="375" y1="911" x2="375" y2="936" stroke="black"/>
+<line x1="525" y1="911" x2="525" y2="936" stroke="black"/>
+<line x1="37" y1="916" x2="563" y2="916" stroke="black" stroke-dasharray="2,2"/>
+<polygon fill="white" points="195,916 404,916 404,925 195,925"/>
+<text x="196" y="925" textLength="207" font-family="Helvetica" font-size="12" fill="black">
 LOADER BEGINS EXECUTING CPU0
 </text>
-<line x1="75" y1="850" x2="75" y2="872" stroke="black"/>
-<line x1="225" y1="850" x2="225" y2="872" stroke="black"/>
-<line x1="375" y1="850" x2="375" y2="872" stroke="black"/>
-<line x1="525" y1="850" x2="525" y2="872" stroke="black"/>
+<line x1="75" y1="922" x2="75" y2="944" stroke="black"/>
+<line x1="225" y1="922" x2="225" y2="944" stroke="black"/>
+<line x1="375" y1="922" x2="375" y2="944" stroke="black"/>
+<line x1="525" y1="922" x2="525" y2="944" stroke="black"/>
 </svg>

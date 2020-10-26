@@ -27,6 +27,8 @@ msc {
     --- [label="ATTESTATION COMPLETE"];
 
     backend box backend [label="finish SEV launch"];
+    backend=>manager [label="send finish"];
+    manager=>client [label="relay finish"];
     backend box backend [label="finish keep construction"];
     backend=>loader [label="return initialized keep"];
 
