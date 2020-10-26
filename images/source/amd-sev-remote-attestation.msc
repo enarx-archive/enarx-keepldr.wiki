@@ -11,8 +11,8 @@ msc {
 
     --- [label="BEGIN PRE-LAUNCH ATTESTATION"];
 
-    backend=>manager [label="send certificate chain"];
-    manager=>client [label="relay certificate chain"];
+    backend=>manager [label="send certificate chain (rome -or- naples)"];
+    manager=>client [label="relay certificate chain (rome -or- naples)"];
     client box client [label="craft policy"];
     client box client [label="create a secure session using cert chain"];
     client=>manager [label="send launch::Start"];

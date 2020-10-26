@@ -117,9 +117,9 @@ BEGIN PRE-LAUNCH ATTESTATION
 <line x1="525" y1="263" x2="525" y2="299" stroke="black"/>
 <line x1="525" y1="274" x2="225" y2="282" stroke="black"/>
 <polygon fill="black" points="225,282 235,288 235,276"/>
-<polygon fill="white" points="317,268 432,268 432,277 317,277"/>
-<text x="318" y="277" textLength="113" font-family="Helvetica" font-size="12" fill="black">
-send certificate chain
+<polygon fill="white" points="267,268 481,268 481,277 267,277"/>
+<text x="268" y="277" textLength="212" font-family="Helvetica" font-size="12" fill="black">
+send certificate chain (rome -or- naples)
 </text>
 <line x1="75" y1="299" x2="75" y2="335" stroke="black"/>
 <line x1="225" y1="299" x2="225" y2="335" stroke="black"/>
@@ -127,9 +127,9 @@ send certificate chain
 <line x1="525" y1="299" x2="525" y2="335" stroke="black"/>
 <line x1="225" y1="310" x2="75" y2="318" stroke="black"/>
 <polygon fill="black" points="75,318 85,324 85,312"/>
-<polygon fill="white" points="92,304 207,304 207,313 92,313"/>
-<text x="93" y="313" textLength="113" font-family="Helvetica" font-size="12" fill="black">
-relay certificate chain
+<polygon fill="white" points="42,304 256,304 256,313 42,313"/>
+<text x="43" y="313" textLength="212" font-family="Helvetica" font-size="12" fill="black">
+relay certificate chain (rome -or- naples)
 </text>
 <line x1="75" y1="335" x2="75" y2="371" stroke="black"/>
 <line x1="225" y1="335" x2="225" y2="371" stroke="black"/>
