@@ -65,6 +65,7 @@ message = {
                // launch-start
                // measurement
                // secret
+               // finish
 }
 ```
 
@@ -75,7 +76,8 @@ message_type = "certificate-chain-naples"
              / "certificate-chain-rome"
              / "launch-start"
              / "measurement"
-             / "secret",
+             / "secret"
+             / "finish"
 ```
 
 A message's `mimetype` MUST correspond to its CBOR representation.
