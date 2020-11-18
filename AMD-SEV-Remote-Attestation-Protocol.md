@@ -59,25 +59,24 @@ The CBOR representation for a message is:
 
 ```
 message = {
-      "mimetype": "application/vnd.enarx.att.sev+cbor; msg=" + message_type   ; is this valid CDDL?
-      "payload":  certificate-chain-naples
-               // certificate-chain-rome
-               // launch-start
-               // measurement
-               // secret
-               // finish
+      certificate-chain-naples //
+      certificate-chain-rome //
+      launch-start //
+      measurement //
+      secret //
+      finish
 }
 ```
 
-where
+where the key for these structures are the corresponding string:
 
 ```
-message_type = "certificate-chain-naples"
-             / "certificate-chain-rome"
-             / "launch-start"
-             / "measurement"
-             / "secret"
-             / "finish"
+"certificate-chain-naples" /
+"certificate-chain-rome" /
+"launch-start" /
+"measurement" /
+"secret" /
+"finish"
 ```
 
 A message's `mimetype` MUST correspond to its CBOR representation.
@@ -125,11 +124,7 @@ certificate-chain-rome = (
 launch-start = (
       "policy": policy,
       "pdh": certificate-sev,
-      "nonce": bytes .size 16,
-      "wrap_tk": bytes .size 32,
-      "wrap_iv": bytes .size 16,
-      "wrap_mac": bytes .size 32,
-      "policy_mac": bytes .size 32,
+      "session": session,
 )
 ```
 
@@ -197,94 +192,27 @@ policy = (
 )
 ```
 
-**key-rsa**
-
-```
-key-rsa = (
-      "modulus_size": uint .size 4,
-      "pubexp": bytes .size 512,
-      "modulus": bytes .size 512,
-)
-
-```
-
-**key-ecc**
-
-```
-key-ecc = (
-      "g": uint .size 4,
-      "x": bytes .size 72,
-      "y": bytes .size 72,
-)
-```
-
-**certificate-sev-data-key**
-
-```
-certificate-sev-data-key = (
-      "usage": uint .size 4,
-      "algo": uint .size 4,
-      "key": key-rsa // key-ecc,
-)
-```
-
-**certificate-sev-data**
-
-```
-certificate-sev-data = (
-      "firmware": version,
-      "key": certificate-sev-data-key,
-)
-```
-
 **certificate-sev**
 
-```
-certificate-sev = (
-      "ver": uint .size 4,
-      "data": certificate-sev-data,
-)
-```
-
-**ca-preamble-data**
-
-```
-ca-preamble-data = (
-      "kid": uint .size 16,         ; does this need to be bigint?
-      "sid": uint .size 16,
-      "usage": uint .size 4,
-      "reserved": uint .size 16,
-      "psize": uint .size 4,
-      "msize": uint .size 4,
-)
-```
-
-**ca-preamble**
-
-```
-ca-preamble = (
-      "ver": uint .size 4,
-      "data': ca-preamble-data,
-)
-```
+This is an opaque, binary structure. See Appendix C in the AMD SEV specification.
 
 **certificate-ca-large**
 
-```
-certificate-ca = (
-      "preamble": ca-preamble,
-      "pubexp": bytes .size 512,
-      "modulus": bytes .size 512,
-)
-```
+This is an opaque, binary structure. See Appendix B in the AMD SEV specification.
 
 **certificate-ca-small**
 
+This is an opaque, binary structure. See Appendix B in the AMD SEV specification.
+
+**session**
+
 ```
-certificate-ca = (
-      "preamble": ca-preamble,
-      "pubexp": bytes .size 256,
-      "modulus": bytes .size 256,
+session = (
+      "nonce": bytes .size 16,
+      "wrap_tk": bytes .size 32,
+      "wrap_iv": bytes .size 16,
+      "wrap_mac": bytes .size 32,
+      "policy_mac": bytes .size 32,
 )
 ```
 
@@ -293,6 +221,11 @@ certificate-ca = (
 ![message sequence diagram](./images/amd-sev-remote-attestation.svg)
 
 ## Changelog
+
+v4:
+* All messages are CBOR-encoded
+* Add message/container-type representations
+* Certificates are opaque binary structures now, so remove the CBOR representations
 
 v3:
 * Update all types to be cbor-encoded with CDDL descriptions
